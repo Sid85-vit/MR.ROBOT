@@ -11,11 +11,11 @@ While the attacker is trapped in this infinite, realistic loop, a secondary AI "
 * **Generative File System:** No static files. Every directory, error message, and file content is generated dynamically based on attacker context.
 * **Infinite State Memory:** Maintains session state so attackers can navigate directories and edit files consistently.
 * **Real-Time SOC Analysis:** Analyzes attacker intent (Malicious, Suspicious, Safe) in the background without alerting the intruder.
-* **Custom SSH Listener:** Uses Paramiko to bind to Port 22 and route traffic directly to the AI engine.
+* **Custom SSH Listener:** Uses raw python packets to bind to Port 22 and route traffic directly to the AI engine.
 
 ## The Architecture
-1. **The Trap:** A Python socket/Paramiko server listening on Port 22 accepts any credentials.
-2. **The Brain:** Google's Gemini API hallucinating the raw Ubuntu environment.
+1. **The Trap:** A Python socket server listening on Port 22 accepts any credentials.
+2. **The Brain:** Groq API / Llama 3 hallucinating the raw Ubuntu environment.
 3. **The Analyst:** A secondary AI prompt analyzing the raw inputs and logging intent to a background dashboard.
 
 ## Authors
